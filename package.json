@@ -1,0 +1,15 @@
+{
+  "name": "the-rental-attire",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Rental Attire — Full-stack Women's Fashion Rental Boutique in Thane, Maharashtra",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev:server": "node --watch server/server.js",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server install && npm --prefix client install && npm --prefix client run build",
+    "start": "node server/server.js"
+  }
+}
