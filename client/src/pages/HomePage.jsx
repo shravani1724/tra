@@ -91,15 +91,15 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-emerald-950 via-emerald-950/85 to-emerald-950/35" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold-400/50 bg-emerald-900/70 backdrop-blur-sm text-xs font-medium tracking-wider text-gold-200">
-                <MapPin className="w-3.5 h-3.5 text-gold-400" />
+              <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full border border-gold-400/50 bg-emerald-900/70 backdrop-blur-sm text-[11px] sm:text-xs font-medium tracking-wider text-gold-200">
+                <MapPin className="w-3.5 h-3.5 text-gold-400 shrink-0" />
                 <span>Thane, Maharashtra · Women’s Couture Rental Boutique</span>
               </div>
 
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] text-white">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] text-white">
                 Wear Royalty.
                 <span className="block text-gold-300 italic font-normal mt-1">
                   Rent Without Compromise.
@@ -144,17 +144,17 @@ export default function HomePage() {
               </div>
 
               {/* Trust Badges */}
-              <div className="pt-6 grid grid-cols-3 gap-4 max-w-lg border-t border-emerald-800/70 text-xs">
+              <div className="pt-6 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg border-t border-emerald-800/70 text-[11px] sm:text-xs">
                 <div>
-                  <div className="font-display text-2xl font-bold text-gold-300">8+</div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-gold-300">8+</div>
                   <div className="text-ivory-200/75">Signature Categories</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-bold text-gold-300">Up to 88%</div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-gold-300">Up to 88%</div>
                   <div className="text-ivory-200/75">Savings vs Buying</div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl font-bold text-gold-300">100%</div>
+                  <div className="font-display text-xl sm:text-2xl font-bold text-gold-300">100%</div>
                   <div className="text-ivory-200/75">Live Inventory Checked</div>
                 </div>
               </div>

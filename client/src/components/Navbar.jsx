@@ -45,21 +45,21 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-[#F5EFE1]/95 backdrop-blur-md border-b border-charcoal-900/15">
       <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-20">
+        <div className="flex items-center h-16 sm:h-20">
           {/* Left: Clear Logo & Brand Name */}
-          <Link to="/" className="flex items-center gap-3 shrink-0 group mr-8 xl:mr-12">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group mr-2 lg:mr-8 xl:mr-12">
             <div className="p-0.5 rounded-full border-2 border-gold-500 bg-white shadow-sm shrink-0">
               <img
                 src="/logo.jpg"
                 alt="The Rental Attire Logo"
-                className="w-11 h-11 rounded-full object-cover"
+                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover"
               />
             </div>
             <div className="leading-tight whitespace-nowrap">
-              <div className="font-display text-lg sm:text-xl font-bold tracking-[0.08em] text-charcoal-900 group-hover:text-emerald-900 transition">
+              <div className="font-display text-base sm:text-xl font-bold tracking-[0.06em] sm:tracking-[0.08em] text-charcoal-900 group-hover:text-emerald-900 transition">
                 THE RENTAL ATTIRE
               </div>
-              <div className="text-[10px] uppercase tracking-[0.22em] text-emerald-900 font-semibold">
+              <div className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] sm:tracking-[0.22em] text-emerald-900 font-semibold">
                 Thane Boutique
               </div>
             </div>
@@ -194,32 +194,53 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-charcoal-900/15 bg-[#F5EFE1] px-4 py-4 space-y-2 shadow-lg">
-          {[
-            { to: '/', label: 'Home' },
-            { to: '/about', label: 'About Us' },
-            { to: '/collection', label: 'Outfit Collection' },
-            { to: '/pricing', label: 'Pricing & Process' },
-            { to: '/reviews', label: 'Customer Reviews' },
-            { to: '/contact', label: 'Contact' },
-            {
-              to: isAuthenticated ? '/admin/dashboard' : '/admin/login',
-              label: isAuthenticated ? 'Admin Dashboard' : 'Admin Login'
-            }
-          ].map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={() => setMobileOpen(false)}
-              className={`block px-3 py-2.5 text-sm font-medium ${
-                location.pathname === item.to
-                  ? 'bg-emerald-900 text-[#F5EFE1]'
-                  : 'text-charcoal-900 hover:bg-ivory-200'
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <div className="lg:hidden border-t border-charcoal-900/15 bg-[#F5EFE1] px-4 py-4 space-y-3 shadow-lg max-h-[82dvh] overflow-y-auto">
+          <div className="space-y-1">
+            {[
+              { to: '/', label: 'Home' },
+              { to: '/about', label: 'About Us' },
+              { to: '/collection', label: 'Outfit Collection (All)' },
+              { to: '/pricing', label: 'Pricing & Process' },
+              { to: '/reviews', label: 'Customer Reviews' },
+              { to: '/contact', label: 'Contact' },
+              {
+                to: isAuthenticated ? '/admin/dashboard' : '/admin/login',
+                label: isAuthenticated ? 'Admin Dashboard' : 'Admin Login'
+              }
+            ].map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-3 py-2.5 text-sm font-medium ${
+                  location.pathname === item.to
+                    ? 'bg-emerald-900 text-[#F5EFE1]'
+                    : 'text-charcoal-900 hover:bg-ivory-200'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+
+          <div className="pt-2 border-t border-charcoal-900/10">
+            <div className="text-[10px] uppercase tracking-wider font-bold text-emerald-900 mb-2 px-1">
+              Browse by Category
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {COLLECTION_CATEGORIES.map((cat) => (
+                <Link
+                  key={cat}
+                  to={`/collection?category=${encodeURIComponent(cat)}`}
+                  onClick={() => setMobileOpen(false)}
+                  className="px-2.5 py-1.5 rounded-lg bg-white/80 border border-charcoal-900/15 text-[11px] font-medium text-charcoal-800"
+                >
+                  {cat}
+                </Link>
+              ))}
+            </div>
+          </div>
+
           <div className="pt-2 border-t border-charcoal-900/15 flex gap-2">
             <button
               type="button"

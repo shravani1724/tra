@@ -64,7 +64,45 @@ export default function PricingPage() {
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-3xl border border-ivory-200 bg-white shadow-sm">
+        {/* Mobile Card View */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
+          {PRICING_TIERS.map((tier) => (
+            <div
+              key={tier.category}
+              className="rounded-2xl border border-ivory-200 bg-white p-5 shadow-sm space-y-3"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="font-display text-2xl font-semibold text-charcoal-900">
+                  {tier.category}
+                </h3>
+                <Link
+                  to={`/collection?category=${encodeURIComponent(
+                    tier.category === 'Jewellery Add-Ons' ? 'Jewellery' : tier.category
+                  )}`}
+                  className="text-xs font-semibold text-emerald-900 underline underline-offset-2 shrink-0"
+                >
+                  View →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-ivory-200">
+                <div>
+                  <div className="text-charcoal-600">3-Day Rental</div>
+                  <div className="font-bold text-emerald-900 text-sm">{tier.range}</div>
+                </div>
+                <div>
+                  <div className="text-charcoal-600">Deposit</div>
+                  <div className="font-semibold text-charcoal-800">{tier.deposit}</div>
+                </div>
+                <div className="col-span-2 text-charcoal-600">
+                  Retail Value: <span className="line-through">{tier.retail}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table View */}
+        <div className="hidden md:block overflow-x-auto rounded-3xl border border-ivory-200 bg-white shadow-sm">
           <table className="w-full text-left text-sm">
             <thead className="bg-emerald-950 text-gold-200 text-xs uppercase tracking-wider">
               <tr>

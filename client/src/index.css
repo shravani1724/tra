@@ -11,6 +11,8 @@
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: #f5efe1;
     color: #181512;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, .font-display {

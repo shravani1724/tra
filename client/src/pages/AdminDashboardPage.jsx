@@ -325,7 +325,56 @@ export default function AdminDashboardPage() {
             </button>
           </div>
 
-          <div className="overflow-x-auto rounded-3xl border border-ivory-200 bg-white shadow-sm">
+          {/* Mobile Card List */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:hidden">
+            {filteredProducts.map((prod) => (
+              <div key={prod.id} className="rounded-2xl border border-ivory-200 bg-white p-4 space-y-3 shadow-sm">
+                <div className="flex gap-3">
+                  <img
+                    src={prod.image_url}
+                    alt={prod.name}
+                    className="w-16 h-20 rounded-xl object-cover border border-ivory-200 shrink-0"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-sm text-charcoal-900 leading-snug">
+                      {prod.name}
+                    </div>
+                    <div className="text-xs text-emerald-900 font-medium mt-0.5">{prod.category}</div>
+                    <div className="text-[11px] text-charcoal-600 mt-0.5">
+                      {prod.sku} · {prod.available_qty}/{prod.stock_qty} avail
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-ivory-200 text-xs">
+                  <div>
+                    <span className="font-bold text-emerald-900">{formatINR(prod.rental_price)}</span>
+                    <span className="text-charcoal-600"> · Dep {formatINR(prod.security_deposit)}</span>
+                  </div>
+                  <div className="inline-flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(prod)}
+                      className="p-2 rounded-lg border border-ivory-300 text-emerald-900"
+                      aria-label="Update product"
+                    >
+                      <Pencil className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteProduct(prod)}
+                      className="p-2 rounded-lg border border-rose-200 text-rose-700"
+                      aria-label="Delete product"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto rounded-3xl border border-ivory-200 bg-white shadow-sm">
             <table className="w-full text-left text-sm">
               <thead className="bg-ivory-100 text-xs uppercase tracking-wider text-charcoal-700">
                 <tr>

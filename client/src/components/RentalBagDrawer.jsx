@@ -88,7 +88,7 @@ export default function RentalBagDrawer() {
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-charcoal-900/60 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-ivory-50 h-full flex flex-col shadow-2xl border-l border-gold-300/60">
+      <div className="w-full max-w-lg bg-ivory-50 h-[100dvh] flex flex-col shadow-2xl border-l border-gold-300/60">
         {/* Header */}
         <div className="bg-emerald-950 text-ivory-50 px-6 py-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
